@@ -14,7 +14,6 @@ CREATE TABLE placex (
   linked_place_id BIGINT,
   importance FLOAT NOT NULL,
   indexed_date TIMESTAMP,
-  geometry_sector INTEGER NOT NULL,
   rank_address SMALLINT NOT NULL,
   rank_search SMALLINT NOT NULL,
   partition SMALLINT NOT NULL,
@@ -76,12 +75,12 @@ CREATE INDEX idx_placex_wikidata on placex
 
 -- The following two indexes function as a todo list for indexing.
 
-CREATE INDEX idx_placex_rank_address_sector ON placex
-  USING BTREE (rank_address, geometry_sector) {{db.tablespace.address_index}}
+CREATE INDEX idx_placex_rank_address_geohash ON placex
+  USING BTREE (rank_address, partition, (ST_Geohash(geometry, 6))) {{db.tablespace.address_index}}
   WHERE indexed_status > 0;
 
-CREATE INDEX idx_placex_rank_boundaries_sector ON placex
-  USING BTREE (rank_search, geometry_sector) {{db.tablespace.address_index}}
+CREATE INDEX idx_placex_rank_boundaries ON placex
+  USING BTREE (rank_search, partition, admin_level) {{db.tablespace.address_index}}
   WHERE class = 'boundary' and type = 'administrative'
         and indexed_status > 0;
 

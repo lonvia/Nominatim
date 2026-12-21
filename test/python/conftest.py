@@ -316,7 +316,7 @@ def placex_row(placex_table, temp_db_cursor):
                 'centroid': _with_srid(centroid), 'geometry': _with_srid(geom),
                 'country_code': country,
                 'indexed_status': indexed_status, 'indexed_date': indexed_date,
-                'partition': pysql.Literal(0), 'geometry_sector': pysql.Literal(1)}
+                'partition': pysql.Literal(0)}
         return temp_db_cursor.insert_row('placex', **args)
 
     return _add
@@ -336,7 +336,6 @@ def osmline_row(osmline_table, temp_db_cursor):
             'location_property_osmline',
             place_id=pysql.SQL("nextval('seq_place')"),
             osm_id=osm_id or next(idseq),
-            geometry_sector=pysql.Literal(20),
             partition=pysql.Literal(0),
             indexed_status=1,
             linegeo=_with_srid(geom))

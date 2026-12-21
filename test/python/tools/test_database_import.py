@@ -180,7 +180,6 @@ async def test_load_data(dsn, place_row, place_interpolation_row, placex_table,
           NEW.importance := 0.00001;
           NEW.centroid := ST_Centroid(NEW.geometry);
           NEW.partition := 0;
-          NEW.geometry_sector := 2424;
           NEW.rank_address := 30;
           NEW.rank_search := 30;
         RETURN NEW;
@@ -192,7 +191,6 @@ async def test_load_data(dsn, place_row, place_interpolation_row, placex_table,
           IF NEW.indexed_status IS NULL THEN
             NEW.indexed_status := 1;
             NEW.partition := 0;
-            NEW.geometry_sector := 2424;
           END IF;
         RETURN NEW;
         END; $$ LANGUAGE plpgsql STABLE PARALLEL SAFE;

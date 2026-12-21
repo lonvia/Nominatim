@@ -184,7 +184,6 @@ BEGIN
     NEW.country_code := lower(get_country_code(centroid));
 
     NEW.partition := get_partition(NEW.country_code);
-    NEW.geometry_sector := geometry_sector(NEW.partition, centroid);
   END IF;
 
   RETURN NEW;
@@ -348,13 +347,11 @@ BEGIN
           INSERT INTO location_property_osmline
                  (linegeo, partition, osm_id, parent_place_id,
                   startnumber, endnumber, step, type,
-                  address, postcode, country_code,
-                  geometry_sector, indexed_status)
+                  address, postcode, country_code, indexed_status)
           VALUES (ST_ReducePrecision(sectiongeo, 0.0000001),
                   NEW.partition, NEW.osm_id, NEW.parent_place_id,
                   startnumber, endnumber, NEW.step, NEW.type,
-                  NEW.address, postcode,
-                  NEW.country_code, NEW.geometry_sector, 0);
+                  NEW.address, postcode, NEW.country_code, 0);
         END IF;
       END IF;
 

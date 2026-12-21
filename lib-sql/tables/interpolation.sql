@@ -10,7 +10,6 @@ CREATE TABLE location_property_osmline (
     place_id BIGINT NOT NULL,
     osm_id BIGINT NOT NULL,
     parent_place_id BIGINT,
-    geometry_sector INTEGER NOT NULL,
     indexed_date TIMESTAMP,
     type TEXT,
     startnumber INTEGER,
@@ -27,8 +26,9 @@ CREATE TABLE location_property_osmline (
 
 CREATE UNIQUE INDEX idx_osmline_place_id ON location_property_osmline
   USING BTREE (place_id) {{db.tablespace.search_index}};
-CREATE INDEX idx_osmline_geometry_sector ON location_property_osmline
-  USING BTREE (geometry_sector) {{db.tablespace.address_index}};
+CREATE INDEX idx_osmline_geohash ON location_property_osmline
+  USING BTREE (partition, (ST_GeoHash(linegeo, 5))) {{db.tablespace.address_index}}
+  WHERE indexed_status > 0;
 CREATE INDEX idx_osmline_linegeo ON location_property_osmline
   USING GIST (linegeo) {{db.tablespace.search_index}}
   WHERE startnumber is not null;

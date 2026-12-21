@@ -30,4 +30,6 @@ CREATE INDEX IF NOT EXISTS idx_location_postcodes_postcode ON location_postcodes
   USING BTREE (postcode, country_code) {{db.tablespace.search_index}};
 CREATE INDEX IF NOT EXISTS idx_location_postcodes_osmid ON location_postcodes
   USING BTREE (osm_id) {{db.tablespace.search_index}};
-
+CREATE INDEX IF NOT EXISTS idx_location_postcodes_todo ON location_postcodes
+  USING BTREE (country_code, postcode) {{db.tablespace.address_index}}
+  WHERE indexed_status > 0;

@@ -2,7 +2,7 @@
 #
 # This file is part of Nominatim. (https://nominatim.org)
 #
-# Copyright (C) 2025 by the Nominatim developer community.
+# Copyright (C) 2026 by the Nominatim developer community.
 # For a full list of authors see the git log.
 """
 Collection of functions that check if the database is complete and functional.
@@ -129,8 +129,8 @@ def _get_indexes(conn: Connection) -> List[str]:
     if table_exists(conn, 'place'):
         indexes.extend(('idx_location_area_country_place_id',
                         'idx_place_osm_unique',
-                        'idx_placex_rank_address_sector',
-                        'idx_placex_rank_boundaries_sector'))
+                        'idx_placex_rank_address_geohash',
+                        'idx_placex_rank_boundaries'))
 
     return indexes
 

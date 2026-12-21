@@ -54,8 +54,10 @@ CREATE INDEX IF NOT EXISTS idx_osmline_parent_osm_id
   DROP INDEX IF EXISTS idx_placex_geometry_address_area_candidates;
   DROP INDEX IF EXISTS idx_placex_geometry_buildings;
   DROP INDEX IF EXISTS idx_placex_wikidata;
-  DROP INDEX IF EXISTS idx_placex_rank_address_sector;
-  DROP INDEX IF EXISTS idx_placex_rank_boundaries_sector;
+  DROP INDEX IF EXISTS idx_placex_rank_address_geohash;
+  DROP INDEX IF EXISTS idx_placex_rank_boundaries;
+  DROP INDEX IF EXISTS idx_osmline_geohash;
+  DROP INDEX IF EXISTS idx_location_postcodes_todo;
 {% else %}
 -- Indices only needed for updating.
 ---
