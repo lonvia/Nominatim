@@ -23,13 +23,3 @@ CREATE TABLE location_property_osmline (
     postcode TEXT,
     country_code VARCHAR(2)
   ){{db.tablespace.search_data}};
-
-CREATE UNIQUE INDEX idx_osmline_place_id ON location_property_osmline
-  USING BTREE (place_id) {{db.tablespace.search_index}};
-CREATE INDEX idx_osmline_geohash ON location_property_osmline
-  USING BTREE (partition, (ST_GeoHash(linegeo, 5))) {{db.tablespace.address_index}}
-  WHERE indexed_status > 0;
-CREATE INDEX idx_osmline_linegeo ON location_property_osmline
-  USING GIST (linegeo) {{db.tablespace.search_index}}
-  WHERE startnumber is not null;
-

@@ -206,9 +206,10 @@ _COPY_COLUMNS = pysql.SQL(',').join(map(pysql.Identifier,
                                          'extratags', 'geometry', 'categories')))
 
 
-async def load_data(dsn: str, threads: int) -> None:
+async def load_data(config: Configuration, threads: int) -> None:
     """ Copy data into the word and placex table.
     """
+    dsn = config.get_libpq_dsn()
     placex_threads = max(1, threads - 1)
 
     progress = asyncio.create_task(_progress_print())
@@ -232,6 +233,14 @@ async def load_data(dsn: str, threads: int) -> None:
                 """, None)
 
     progress.cancel()
+
+    with connect(dsn) as conn:
+        proc = SQLPreprocessor(conn, config)
+
+    LOG.warning("Creating indexes on placex")
+    await proc.run_parallel_sql_file(dsn, 'indices/placex.sql', min(8, threads))
+    LOG.warning("Creating indexes on interpolations")
+    await proc.run_parallel_sql_file(dsn, 'indices/interpolation.sql', min(8, threads))
 
     async with await psycopg.AsyncConnection.connect(dsn) as aconn:
         await aconn.execute('ANALYSE')

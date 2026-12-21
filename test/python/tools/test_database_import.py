@@ -166,7 +166,7 @@ def test_truncate_database_tables(temp_db_conn, temp_db_cursor, table_factory, w
 
 @pytest.mark.parametrize("threads", (1, 5))
 @pytest.mark.asyncio
-async def test_load_data(dsn, place_row, place_interpolation_row, placex_table,
+async def test_load_data(def_config, place_row, place_interpolation_row, placex_table,
                          osmline_table, temp_db_cursor, threads):
     for oid in range(100, 130):
         place_row(osm_id=oid, categories=['osm.amenity.cafe'])
@@ -202,7 +202,7 @@ async def test_load_data(dsn, place_row, place_interpolation_row, placex_table,
         FOR EACH ROW EXECUTE PROCEDURE osmline_insert();
     """)
 
-    await database_import.load_data(dsn, threads)
+    await database_import.load_data(def_config, threads)
 
     assert temp_db_cursor.table_rows('placex') == 30
     assert temp_db_cursor.table_rows('location_property_osmline') == 1
@@ -263,7 +263,7 @@ class TestSetupSQL:
     @pytest.mark.parametrize("drop", [True, False])
     @pytest.mark.asyncio
     async def test_create_search_indices(self, temp_db_conn, temp_db_cursor, drop, load_sql):
-        load_sql('tables.sql', 'functions/ranking.sql')
+        load_sql('tables.sql', 'functions/ranking.sql', 'indices/placex.sql')
         await database_import.create_search_indices(temp_db_conn, self.config, drop)
 
         assert temp_db_cursor.index_exists('placex', 'idx_placex_geometry')

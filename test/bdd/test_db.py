@@ -232,7 +232,7 @@ def do_import(db_conn, def_config):
     """
     create_table_triggers(db_conn, def_config)
 
-    asyncio_run(load_data(def_config.get_libpq_dsn(), 1))
+    asyncio_run(load_data(def_config, 1))
 
     tokenizer = tokenizer_factory.get_tokenizer_for_db(def_config)
     update_postcodes(def_config.get_libpq_dsn(), None, tokenizer)

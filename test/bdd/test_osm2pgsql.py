@@ -2,7 +2,7 @@
 #
 # This file is part of Nominatim. (https://nominatim.org)
 #
-# Copyright (C) 2025 by the Nominatim developer community.
+# Copyright (C) 2026 by the Nominatim developer community.
 # For a full list of authors see the git log.
 """
 Collector for BDD osm2pgsql import style tests.
@@ -87,7 +87,7 @@ def update_from_osm_file(db_conn, def_config, osm2pgsql_options, opl_writer, doc
     """
     create_table_triggers(db_conn, def_config)
 
-    asyncio_run(load_data(def_config.get_libpq_dsn(), 1))
+    asyncio_run(load_data(def_config, 1))
 
     cli.nominatim(['index', '--threads', '1'], def_config.environ)
     cli.nominatim(['refresh', '--functions'], def_config.environ)

@@ -108,7 +108,7 @@ class SetupAll:
                 database_import.truncate_data_tables(conn)
 
             LOG.warning('Load data into placex table')
-            await database_import.load_data(args.config.get_libpq_dsn(), num_threads)
+            await database_import.load_data(args.config, num_threads)
 
         LOG.warning("Setting up tokenizer")
         tokenizer = self._get_tokenizer(args.continue_at, args.config)
