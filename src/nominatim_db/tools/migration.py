@@ -715,3 +715,29 @@ def add_place_label_member_table(conn: Connection, **_: Any) -> None:
             cur.execute(f"""CREATE INDEX place_label_members_{column}_idx
                             ON place_label_members USING btree({column})
                         """)
+
+
+@_migration(5, 3, 99, 6)
+def add_geohash_todo_indexes(conn: Connection, **_: Any) -> None:
+    """ Create geohash-based todo indexes.
+    """
+    with conn.cursor() as cur:
+        cur.execute("ALTER TABLE placex ALTER COLUMN geometry_sector DROP NOT NULL")
+        cur.execute("""ALTER TABLE location_property_osmline
+                       ALTER COLUMN geometry_sector DROP NOT NULL""")
+        cur.execute("""CREATE INDEX IF NOT EXISTS idx_osmline_geohash ON location_property_osmline
+                       USING BTREE (partition, (ST_GeoHash(linegeo, 5)))
+                       WHERE indexed_status > 0
+                    """)
+        cur.execute("""CREATE INDEX IF NOT EXISTS idx_placex_rank_address_geohash ON placex
+                       USING BTREE (rank_address, partition, (ST_Geohash(geometry, 6)))
+                       WHERE indexed_status > 0
+                    """)
+        cur.execute("""CREATE INDEX IF NOT EXISTS idx_placex_rank_boundaries ON placex
+                       USING BTREE (rank_search, partition, admin_level)
+                       WHERE indexed_status > 0
+                    """)
+        cur.execute("""CREATE INDEX IF NOT EXISTS idx_location_postcodes_todo ON location_postcodes
+                       USING BTREE (country_code, postcode)
+                       WHERE indexed_status > 0
+                    """)
