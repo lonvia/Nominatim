@@ -548,5 +548,5 @@ jobs:
 
           - name: Test adding data on migrated database
             run: |
-              ./master/bin/nominatim add-data --file Nominatim/test/testdb/additional_api_test.data.osm
+              ./master/bin/nominatim add-data --file Nominatim/test/testdb/apidb-diff.opl
               ./master/bin/nominatim index
